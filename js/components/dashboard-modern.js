@@ -247,7 +247,7 @@ function renderHistoryRows(solicitations = []) {
         return `
             <tr>
                 <td>${Utils.formatDate(sol.data || sol.createdAt)}</td>
-                <td><strong>#${sol.numero}</strong></td>
+                <td><strong>#${Utils.escapeHtml(sol.numero)}</strong></td>
                 <td>${Utils.escapeHtml(sol.cliente || sol.clienteNome || 'N\u00e3o informado')}</td>
                 <td>${Utils.escapeHtml(sol.tecnicoNome || 'N\u00e3o informado')}</td>
                 <td><strong>${Utils.escapeHtml(getPartLabel(piece))}</strong></td>

@@ -494,7 +494,7 @@
                         <i class="fas fa-history"></i>
                         <div>
                             <div class="recent-meta">
-                                <strong>#${lastActivity.numero}</strong> • ${Utils.escapeHtml(lastActivity.tecnicoNome || 'Técnico')}
+                                <strong>#${Utils.escapeHtml(lastActivity.numero)}</strong> • ${Utils.escapeHtml(lastActivity.tecnicoNome || 'Técnico')}
                             </div>
                             <div class="recent-tags">
                                 <span class="tag-soft info"><i class="fas fa-calendar"></i> ${Utils.formatDate(lastActivity.data || lastActivity.createdAt)}</span>
@@ -529,7 +529,7 @@
         const isOverSLA = waitingHours > slaHours;
         return `
                                 <tr class="${isOverSLA ? 'sla-alert' : ''}">
-                                    <td><strong>#${sol.numero}</strong></td>
+                                    <td><strong>#${Utils.escapeHtml(sol.numero)}</strong></td>
                                     <td>${Utils.escapeHtml(sol.tecnicoNome)}</td>
                                     <td>${Utils.formatDate(sol.data)}</td>
                                     <td>${Utils.formatCurrency(sol.total)}</td>
@@ -667,7 +667,7 @@
             if (solFornecedor && statsMap[solFornecedor]) {
                 statsMap[solFornecedor].count += 1;
                 const cost = (sol.itens || [])
-                    .reduce((sum, item) => sum + (Number(item.valor || 0) * Number(item.quantidade || 1)), 0);
+                    .reduce((sum, item) => sum + (Number(item.valorUnit ?? item.valor ?? 0) * Number(item.quantidade || 1)), 0);
                 statsMap[solFornecedor].total += cost;
             } else {
                 // Legacy: infer from item-level fornecedorId
@@ -680,7 +680,7 @@
                     statsMap[sid].count += 1;
                     const cost = (sol.itens || [])
                         .filter(item => (item.fornecedorId || 'sup-ebst') === sid)
-                        .reduce((sum, item) => sum + (Number(item.valor || 0) * Number(item.quantidade || 1)), 0);
+                        .reduce((sum, item) => sum + (Number(item.valorUnit ?? item.valor ?? 0) * Number(item.quantidade || 1)), 0);
                     statsMap[sid].total += cost;
                 });
             }
@@ -775,7 +775,7 @@
                     <tbody>
                         ${dashboardData.highCostSolicitations.slice(0, 8).map(sol => `
                             <tr class="cost-alert-row">
-                                <td><strong>#${sol.numero}</strong></td>
+                                <td><strong>#${Utils.escapeHtml(sol.numero)}</strong></td>
                                 <td>${Utils.escapeHtml(sol.tecnicoNome || 'Não identificado')}</td>
                                 <td>${Utils.escapeHtml(sol.region)}</td>
                                 <td>${Utils.formatCurrency(sol.analysisCost)}</td>
@@ -829,7 +829,7 @@
         return `
                                 <tr class="${slaAlert || costAlert ? 'sla-alert' : ''}">
                                     <td>
-                                        <div class="recent-title">#${sol.numero}</div>
+                                        <div class="recent-title">#${Utils.escapeHtml(sol.numero)}</div>
                                         <div class="recent-meta">
                                             <i class="fas fa-user"></i> ${Utils.escapeHtml(sol.tecnicoNome)}
                                             <span class="separator">•</span>

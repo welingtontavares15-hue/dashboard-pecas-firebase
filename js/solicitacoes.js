@@ -631,7 +631,7 @@ const Solicitacoes = {
             if (isTecnico) {
                 return `
                     <tr>
-                        <td><strong>#${sol.numero}</strong>${this.renderDivisionBadge(sol)}</td>
+                        <td><strong>#${Utils.escapeHtml(sol.numero)}</strong>${this.renderDivisionBadge(sol)}</td>
                         <td>${Utils.formatDate(sol.data || sol.createdAt)}</td>
                         <td>${Utils.escapeHtml(sol.cliente || 'Não informado')}</td>
                         <td title="${Utils.escapeHtml(pieceSummary.full)}">${Utils.escapeHtml(pieceSummary.short).replace(/-/g, '\u2011')}</td>
@@ -667,7 +667,7 @@ const Solicitacoes = {
 
             return `
                 <tr>
-                    <td><strong>#${sol.numero}</strong>${this.renderDivisionBadge(sol)}</td>
+                    <td><strong>#${Utils.escapeHtml(sol.numero)}</strong>${this.renderDivisionBadge(sol)}</td>
                     <td>${Utils.escapeHtml(this.getRequesterName(sol, '-'))}</td>
                     <td>${Utils.escapeHtml(sol.cliente || 'Não informado')}</td>
                     <td title="${Utils.escapeHtml(pieceSummary.full)}">${Utils.escapeHtml(pieceSummary.short).replace(/-/g, '\u2011')}</td>
@@ -1127,7 +1127,7 @@ const Solicitacoes = {
             const itemQuantity = this.getItemsQuantity(items);
             const content = `
                 <div class="modal-header">
-                    <h3>Solicitação #${sol.numero}</h3>
+                    <h3>Solicitação #${Utils.escapeHtml(sol.numero)}</h3>
                     <button class="modal-close" onclick="Utils.closeModal()">
                         <i class="fas fa-times"></i>
                     </button>
@@ -1217,7 +1217,7 @@ const Solicitacoes = {
 
         const content = `
             <div class="modal-header">
-                <h3>Solicitação #${sol.numero}</h3>
+                <h3>Solicitação #${Utils.escapeHtml(sol.numero)}</h3>
                 <button class="modal-close" onclick="Utils.closeModal()">
                     <i class="fas fa-times"></i>
                 </button>
@@ -1406,7 +1406,7 @@ const Solicitacoes = {
 
         const content = `
             <div class="modal-header">
-                <h3>Rastreio da Solicitação #${sol.numero}</h3>
+                <h3>Rastreio da Solicitação #${Utils.escapeHtml(sol.numero)}</h3>
                 <button class="modal-close" onclick="Utils.closeModal()">
                     <i class="fas fa-times"></i>
                 </button>
@@ -1655,9 +1655,11 @@ const Solicitacoes = {
     openForm(id = null) {
         const sol = id ? DataManager.getSolicitationById(id) : null;
         const isEdit = !!sol;
+        const draft = isEdit ? null : this._pendingDraft;
+        this._pendingDraft = null;
         
         // Store current solicitation for editing
-        this.currentSolicitation = sol ? { ...sol, itens: [...(sol.itens || [])] } : {
+        this.currentSolicitation = sol ? { ...sol, itens: [...(sol.itens || [])] } : draft || {
             id: null,
             tecnicoId: Auth.getTecnicoId() || '',
             tecnicoNome: '',
@@ -1687,7 +1689,7 @@ const Solicitacoes = {
         
         const content = `
             <div class="modal-header">
-                <h3>${isEdit ? 'Editar Solicitação #' + sol.numero : 'Nova Solicitação'}</h3>
+                <h3>${isEdit ? 'Editar Solicitação #' + Utils.escapeHtml(sol.numero) : 'Nova Solicitação'}</h3>
                 <button class="modal-close" onclick="Utils.closeModal()">
                     <i class="fas fa-times"></i>
                 </button>
@@ -2254,10 +2256,12 @@ const Solicitacoes = {
             desconto: sol.desconto,
             frete: sol.frete,
             total: sol.total,
-            status: 'pendente'
+            status: 'pendente',
+            fornecedorId: sol.fornecedorId || ''
         };
         
-        // Open the form with duplicated data
+        // Open the form with duplicated data (openForm is wrapped by patches that only forward the id)
+        this._pendingDraft = this.currentSolicitation;
         this.openForm();
         
         Utils.showToast('Solicitação duplicada. Faça as alterações necessárias.', 'info');

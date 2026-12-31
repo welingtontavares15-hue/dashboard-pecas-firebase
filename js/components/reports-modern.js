@@ -187,7 +187,7 @@ function renderRecentRows(solicitations) {
         return `
             <tr>
                 <td>${Utils.formatDate(sol.data || sol.createdAt)}</td>
-                <td><strong>#${sol.numero}</strong></td>
+                <td><strong>#${Utils.escapeHtml(sol.numero)}</strong></td>
                 <td>${Utils.escapeHtml(relatoriosRequesterName(sol))}</td>
                 <td>${Utils.escapeHtml(relatoriosSafeClient(sol))}</td>
                 <td>${Utils.formatCurrency(cost)}</td>
