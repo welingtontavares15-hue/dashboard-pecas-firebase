@@ -351,7 +351,7 @@ const Aprovacoes = {
                                                    onchange="Aprovacoes.toggleSelection('${sol.id}')">
                                         </td>
                                     ` : ''}
-                                    <td><strong>#${sol.numero}</strong></td>
+                                    <td><strong>#${Utils.escapeHtml(sol.numero)}</strong></td>
                                     <td>${Utils.escapeHtml(this.getRequesterName(sol))}</td>
                                     <td>${Utils.escapeHtml(sol.cliente || 'Não informado')}</td>
                                     <td>${Utils.escapeHtml(this.getSolicitationRegion(sol))}</td>
@@ -757,7 +757,7 @@ const Aprovacoes = {
         
         const content = `
             <div class="modal-header">
-                <h3>Aprovar Solicitação #${sol.numero}</h3>
+                <h3>Aprovar Solicitação #${Utils.escapeHtml(sol.numero)}</h3>
                 <button class="modal-close" onclick="Utils.closeModal()">
                     <i class="fas fa-times"></i>
                 </button>
@@ -1180,7 +1180,7 @@ const Aprovacoes = {
         
         const content = `
             <div class="modal-header">
-                <h3>Rejeitar Solicitação #${sol.numero}</h3>
+                <h3>Rejeitar Solicitação #${Utils.escapeHtml(sol.numero)}</h3>
                 <button class="modal-close" onclick="Utils.closeModal()">
                     <i class="fas fa-times"></i>
                 </button>

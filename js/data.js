@@ -624,7 +624,20 @@ const DataManager = {
             return false;
         }
 
-        this._sessionCache[key] = payload;
+        // After a partial save, keep records that arrived in the cache while it was in flight.
+        let nextCache = payload;
+        if (Array.isArray(options.changedIds) && !options.replaceCollection
+            && Array.isArray(payload) && Array.isArray(this._sessionCache[key])) {
+            const known = new Set(payload.map((record) => record?.id || record?.numero));
+            const removed = new Set(options.removedIds || []);
+            const arrived = this._sessionCache[key].filter((record) => {
+                const recordId = record?.id || record?.numero;
+                return recordId && !known.has(recordId) && !removed.has(recordId);
+            });
+            nextCache = arrived.length ? payload.concat(arrived) : payload;
+        }
+
+        this._sessionCache[key] = nextCache;
         this.emitDataUpdated([key], 'local');
         return true;
     },

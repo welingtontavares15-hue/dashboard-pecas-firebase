@@ -533,7 +533,9 @@ const CloudStorage = {
             });
         }
 
-        if (!explicitRemovedIds || options.replaceCollection === true) {
+        // A partial save (changedIds) must never infer deletions: records missing from the
+        // caller's list may have just been created on another device.
+        if (options.replaceCollection === true || (!explicitRemovedIds && !explicitChangedIds)) {
             previousMap.forEach((_record, recordId) => {
                 if (!nextMap.has(recordId)) {
                     removedIds.add(recordId);
