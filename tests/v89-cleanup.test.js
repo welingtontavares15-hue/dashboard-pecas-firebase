@@ -34,8 +34,8 @@ describe('v89 cleanup release', () => {
     test('app and worker release versions agree', () => {
         const app = read('js/config.js');
         const sw = read('service-worker.js');
-        expect(app).toContain("version: 'v101-integridade-pedidos'");
-        expect(sw).toContain("const CACHE_VERSION = 'v101-integridade-pedidos'");
+        expect(app).toContain("version: 'v102-revisao-visual'");
+        expect(sw).toContain("const CACHE_VERSION = 'v102-revisao-visual'");
     });
 
     test('active navigation routes are unchanged', () => {

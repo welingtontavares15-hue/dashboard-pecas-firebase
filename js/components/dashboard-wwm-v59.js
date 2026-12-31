@@ -1,7 +1,7 @@
 const DEFAULT_RANGE_DAYS = 180;
 const STATUS_GROUPS = [
     { key: 'pending', label: 'Em aprovação', statuses: ['pendente', 'rascunho', 'enviada'], tone: 'warning', icon: 'fa-hourglass-half' },
-    { key: 'approved', label: 'Aprovadas', statuses: ['aprovada'], tone: 'success', icon: 'fa-circle-check' },
+    { key: 'approved', label: 'Aguardando envio', statuses: ['aprovada'], tone: 'success', icon: 'fa-circle-check' },
     { key: 'transit', label: 'Em trânsito', statuses: ['em-transito'], tone: 'info', icon: 'fa-truck' },
     { key: 'completed', label: 'Finalizadas', statuses: ['finalizada', 'entregue', 'historico-manual'], tone: 'neutral', icon: 'fa-flag' },
     { key: 'rejected', label: 'Rejeitadas', statuses: ['rejeitada'], tone: 'danger', icon: 'fa-circle-xmark' }

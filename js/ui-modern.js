@@ -4,7 +4,7 @@
         pendente_aprovacao: { label: 'Em aprovação', icon: 'fa-clock', css: 'status-pendente-aprovacao' },
         aprovado: { label: 'Aguardando envio', description: 'Aprovada pelo gestor, aguardando envio do fornecedor', icon: 'fa-check', css: 'status-aprovado' },
         reprovado: { label: 'Rejeitado', icon: 'fa-times', css: 'status-reprovado' },
-        em_compra: { label: 'Em trânsito', icon: 'fa-cart-shopping', css: 'status-em-compra' },
+        em_compra: { label: 'Em trânsito', icon: 'fa-truck', css: 'status-em-compra' },
         enviado: { label: 'Finalizada', icon: 'fa-truck-fast', css: 'status-concluido' },
         concluido: { label: 'Finalizada', icon: 'fa-check-double', css: 'status-concluido' }
     };

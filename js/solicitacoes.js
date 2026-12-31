@@ -771,7 +771,7 @@ const Solicitacoes = {
                 <div class="kpi-card is-approved">
                     <div class="kpi-icon success"><i class="fas fa-check"></i></div>
                     <div class="kpi-content">
-                        <h4>Aprovadas</h4>
+                        <h4>Aguardando envio</h4>
                         <div class="kpi-value">${Utils.formatNumber(approved.length)}</div>
                         <div class="kpi-change">${Utils.formatCurrency(statusCost(approved))}</div>
                     </div>
@@ -1207,7 +1207,7 @@ const Solicitacoes = {
                     <button class="btn btn-outline" onclick="Solicitacoes.downloadPDF('${sol.id}'); Utils.closeModal();">
                         <i class="fas fa-file-pdf"></i> Download PDF
                     </button>
-                    <button class="btn btn-primary" onclick="Utils.closeModal()">Fechar</button>
+                    <button class="btn btn-outline" onclick="Utils.closeModal()">Fechar</button>
                 </div>
             `;
 
@@ -1368,7 +1368,7 @@ const Solicitacoes = {
                 <button class="btn btn-outline" onclick="Solicitacoes.downloadPDF('${sol.id}'); Utils.closeModal();">
                     <i class="fas fa-file-pdf"></i> Download PDF
                 </button>
-                <button class="btn btn-primary" onclick="Utils.closeModal()">Fechar</button>
+                <button class="btn btn-outline" onclick="Utils.closeModal()">Fechar</button>
             </div>
         `;
 

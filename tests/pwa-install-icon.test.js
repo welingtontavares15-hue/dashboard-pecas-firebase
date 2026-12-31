@@ -38,7 +38,7 @@ describe('PWA - approved dishwasher gear emblem', () => {
         ]) {
             expect(worker).toContain("'" + asset + "'");
         }
-        expect(worker).toContain("const CACHE_VERSION = 'v101-integridade-pedidos'");
+        expect(worker).toContain("const CACHE_VERSION = 'v102-revisao-visual'");
     });
 
     test('standard and adaptive icons embed exactly the same approved washer illustration', () => {

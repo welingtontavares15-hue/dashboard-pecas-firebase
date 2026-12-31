@@ -167,12 +167,6 @@ const App = {
             logoutBtn.addEventListener('click', () => this.handleLogout());
         }
         
-        // Theme toggle
-        const themeToggle = document.getElementById('theme-toggle');
-        if (themeToggle) {
-            themeToggle.addEventListener('click', () => this.toggleTheme());
-        }
-        
         // Sidebar toggle
         const sidebarToggle = document.getElementById('sidebar-toggle');
         if (sidebarToggle) {
@@ -1040,46 +1034,6 @@ const App = {
             Auth.logout();
             Utils.showToast('Sessão encerrada', 'info');
             this.showLogin();
-        }
-    },
-
-    /**
-     * Toggle theme
-     */
-    toggleTheme() {
-        const body = document.body;
-        const isDark = body.classList.contains('dark-mode');
-        const nextTheme = isDark ? 'light' : 'dark';
-        
-        if (isDark) {
-            body.classList.remove('dark-mode');
-            body.classList.add('light-mode');
-            DataManager.saveSetting('theme', 'light');
-        } else {
-            body.classList.remove('light-mode');
-            body.classList.add('dark-mode');
-            DataManager.saveSetting('theme', 'dark');
-        }
-
-        body.dataset.theme = nextTheme;
-        document.documentElement.setAttribute('data-theme', nextTheme);
-        
-        // Update icon
-        const themeIcon = document.querySelector('#theme-toggle i');
-        if (themeIcon) {
-            themeIcon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
-        }
-        
-        // Refresh charts if on dashboard or reports
-        if (this.currentPage === 'dashboard') {
-            if (window.Dashboard) {
-                window.Dashboard.render();
-            }
-        } else if (this.currentPage === 'relatorios') {
-            if (window.Relatorios) {
-                window.Relatorios.render();
-                setTimeout(() => window.Relatorios.initCharts(), 100);
-            }
         }
     },
 
