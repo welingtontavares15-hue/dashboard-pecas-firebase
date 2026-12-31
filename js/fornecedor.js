@@ -479,6 +479,7 @@ const FornecedorPortal = {
         return `<li class="${cls}"${aria}><span class="supplier-order-pipeline-dot" aria-hidden="true">${step.n}</span><small>${step.label}</small></li>`;
     }).join('')}
             </ol>
+            <small class="supplier-order-pipeline-caption" aria-hidden="true">Etapa ${current} de 5: ${steps[current - 1].label}</small>
         `;
     },
 
@@ -550,7 +551,7 @@ const FornecedorPortal = {
                     <i class="fas fa-truck" aria-hidden="true"></i> Registrar envio
                 </button>
             </div>
-            <small class="supplier-tracking-help">Informe a data e o rastreio. Ao registrar, o pedido passa de <strong>Aprovada</strong> para <strong>Em trânsito</strong>.</small>
+            <small class="supplier-tracking-help">Informe a data e o rastreio. Ao registrar, o pedido passa de <strong>Aguardando envio</strong> para <strong>Em trânsito</strong>.</small>
         `;
     },
 
@@ -1167,7 +1168,7 @@ const FornecedorPortal = {
                 <button class="btn btn-outline" onclick="FornecedorPortal.generateSolicitationPdf('${sol.id}')">
                     <i class="fas fa-file-pdf"></i> Gerar PDF
                 </button>
-                <button class="btn btn-primary" onclick="FornecedorPortal.activeDetailId = null; Utils.closeModal()">Fechar</button>
+                <button class="btn btn-outline" onclick="FornecedorPortal.activeDetailId = null; Utils.closeModal()">Fechar</button>
             </div>
         `;
 

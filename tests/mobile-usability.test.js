@@ -10,7 +10,7 @@ describe('mobile usability contract', () => {
         const appVersion = config.match(/version:\s*'([^']+)'/)?.[1];
         const cacheVersion = serviceWorker.match(/const CACHE_VERSION = '([^']+)'/)?.[1];
 
-        expect(appVersion).toBe('v101-integridade-pedidos');
+        expect(appVersion).toBe('v102-revisao-visual');
         expect(cacheVersion).toBe(appVersion);
     });
 

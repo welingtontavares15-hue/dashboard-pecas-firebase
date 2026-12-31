@@ -94,7 +94,7 @@ const Aprovacoes = {
                 <div class="kpi-card is-pending"><div class="kpi-icon warning"><i class="fas fa-clock"></i></div><div class="kpi-content"><h4>Aguardando aprovação</h4><div class="kpi-value">${Utils.formatNumber(pending.length)}</div><div class="kpi-change">Maior custo primeiro</div></div></div>
                 <div class="kpi-card is-value"><div class="kpi-icon info"><i class="fas fa-dollar-sign"></i></div><div class="kpi-content"><h4>Valor pendente</h4><div class="kpi-value">${Utils.formatCurrency(totalPendingValue)}</div><div class="kpi-change">Total da fila</div></div></div>
                 <div class="kpi-card is-priority"><div class="kpi-icon danger"><i class="fas fa-arrow-up"></i></div><div class="kpi-content"><h4>Alta prioridade</h4><div class="kpi-value">${Utils.formatNumber(highPriorityCount)}</div><div class="kpi-change">Exigem atenção</div></div></div>
-                <div class="kpi-card is-sla"><div class="kpi-icon success"><i class="fas fa-stopwatch"></i></div><div class="kpi-content"><h4>SLA excedido</h4><div class="kpi-value">${Utils.formatNumber(overSlaCount)}</div><div class="kpi-change">Meta de ${Utils.formatNumber(slaHours)}h</div></div></div>
+                <div class="kpi-card is-sla"><div class="kpi-icon ${overSlaCount > 0 ? 'danger' : 'success'}"><i class="fas fa-stopwatch"></i></div><div class="kpi-content"><h4>SLA excedido</h4><div class="kpi-value">${Utils.formatNumber(overSlaCount)}</div><div class="kpi-change">Meta de ${Utils.formatNumber(slaHours)}h</div></div></div>
             </div>
             ${this.renderSupplierRoutingAlert()}
             <div class="filter-context-summary" id="approval-filter-context">
@@ -431,7 +431,7 @@ const Aprovacoes = {
 
     getSolicitationPriority(sol) {
         const total = Number(sol?._analysisCost ?? sol?.total) || 0;
-        const waitingHours = Utils.getHoursDiff(sol?._analysisDate?.getTime() || sol?.createdAt || sol?.data, Date.now());
+        const waitingHours = Utils.getHoursDiff(sol?.createdAt || sol?._analysisDate?.getTime() || sol?.data, Date.now());
         const slaHours = DataManager.getSettings().slaHours || 24;
 
         if (total >= 1500 || waitingHours >= slaHours) {
